@@ -167,14 +167,15 @@ if (!NODE_MODE) {
   }
 
   async function serveLocal(request, url, clientId) {
-    const full = decodeURIComponent(url.pathname);
+    let full = url.pathname;
+    try { full = decodeURIComponent(full); } catch {}
     if (!full.startsWith(BASE)) return fetch(request).then(isolate);
     const pathname = '/' + full.slice(BASE.length);
     const from = target => fetch(target.startsWith('/') ? appUrl(target) : target, { headers: request.headers }).then(isolate);
 
     if (pathname.startsWith(FRAME_PREFIX)) return frame(request, url, clientId);
     if (pathname.startsWith(PROXY_PREFIX)) {
-      const target = url.href.slice(self.location.origin.length + BASE.length + PROXY_PREFIX.length);
+      const target = url.href.slice(url.origin.length + appUrl(PROXY_PREFIX).length);
       return SETTINGS_URL.test(target) ? settingsReply(target).then(isolate) : relay(request, target, clientId);
     }
     if (pathname.startsWith('/perf-collect/')) {
@@ -260,7 +261,7 @@ if (!NODE_MODE) {
   }
 
   async function frame(request, url, clientId) {
-    const target = url.href.slice(self.location.origin.length + BASE.length + FRAME_PREFIX.length);
+    const target = url.href.slice(url.origin.length + appUrl(FRAME_PREFIX).length);
     try {
       const headers = {};
       for (const [k, v] of request.headers) headers[k] = v;

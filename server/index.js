@@ -114,12 +114,8 @@ function handle(req, res) {
   }
 
   if (urlPath === '/' && !ENGINE_PARAMS.some(name => url.searchParams.has(name))) {
-    if (url.searchParams.get('mode') === 'wisp') {
-      res.writeHead(302, { Location: `/launcher/${url.search}`, 'Cache-Control': 'no-store' });
-      res.end();
-      return;
-    }
-    serveLauncher(req, res);
+    res.writeHead(302, { Location: `/launcher/${url.search}`, 'Cache-Control': 'no-store' });
+    res.end();
     return;
   }
 
