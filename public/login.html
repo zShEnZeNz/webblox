@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in to WebBlox</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      background: #0b0c10;
+      color: #f7f7f8;
+      font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 24px;
+      border-bottom: 1px solid #24262d;
+    }
+    .mark { width: 26px; height: 26px; color: #f7f7f8; flex: none; }
+    header strong { font-size: 17px; font-weight: 700; }
+    header span { color: #a6a8b1; font-size: 13px; }
+    header button {
+      margin-left: auto;
+      padding: 7px 12px;
+      border: 1px solid #343741;
+      border-radius: 8px;
+      background: #1a1c22;
+      color: #f7f7f8;
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    header button:hover { background: #24262d; }
+    header button:focus-visible { outline: 2px solid #f7f7f8; outline-offset: 2px; }
+    main { flex: 1; display: flex; flex-direction: column; min-height: 0; padding: 16px 20px 20px; gap: 12px; }
+    .status { max-width: 920px; width: 100%; margin: 0 auto; color: #a6a8b1; font-size: 13px; min-height: 19px; }
+    .status.error { color: #ff8a8a; }
+    .frame-wrap {
+      position: relative;
+      flex: 1;
+      width: min(100%, 920px);
+      min-height: 560px;
+      margin: 0 auto;
+      border: 1px solid #24262d;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #16171c;
+    }
+    iframe { width: 100%; height: 100%; border: 0; display: block; background: #16171c; }
+    .loading {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: #a6a8b1;
+      background: #16171c;
+    }
+    .loading[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <svg class="mark" viewBox="157 157 710 710" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M307.201 157.281L157.281 716.799L716.799 866.719L866.719 307.201L307.201 157.281ZM569.242 611.157L412.893 569.242L454.807 412.893L611.219 454.807L569.242 611.157Z"/></svg>
+    <strong>WebBlox</strong>
+    <span>Sign in</span>
+    <button id="reload" type="button">Reload sign in</button>
+  </header>
+  <main>
+    <div class="status" id="status" role="status" aria-live="polite">Checking your session…</div>
+    <div class="frame-wrap">
+      <div class="loading" id="loading">Loading Roblox sign in…</div>
+      <iframe id="frame" title="Roblox sign in" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads" hidden></iframe>
+    </div>
+  </main>
+  <script>
+    (() => {
+      const statusEl = document.getElementById('status');
+      const frame = document.getElementById('frame');
+      const loading = document.getElementById('loading');
+      const reload = document.getElementById('reload');
+      const SESSION_CACHE = /^webblox\.launcher\.(icons|values|home|charts|shell)(\.|$)/;
+      const AUTH_URL = '/__proxy__/https://users.roblox.com/v1/users/authenticated';
+      const LOGIN_URL = '/__proxy__/https://www.roblox.com/login';
+      const SIGN_IN_HINT = 'Sign in with your Roblox account. WebBlox keeps the session on this computer.';
+      const MAX_RETRIES = 3;
+      const RETRY_DELAY_S = 3;
+
+      function nextUrl() {
+        const raw = new URLSearchParams(location.search).get('next');
+        if (!raw) return '/launcher/';
+        try {
+          const url = new URL(raw, location.origin);
+          if (url.origin !== location.origin) return '/launcher/';
+          if (/^\/(?:login|__proxy__|__logout__)(?:\/|[?#]|$)/.test(url.pathname)) return '/launcher/';
+          return url.pathname + url.search + url.hash;
+        } catch {
+          return '/launcher/';
+        }
+      }
+
+      function setStatus(text, bad) {
+        statusEl.textContent = text;
+        statusEl.classList.toggle('error', Boolean(bad));
+      }
+
+      function clearCache() {
+        try {
+          Object.keys(localStorage).filter(key => SESSION_CACHE.test(key)).forEach(key => localStorage.removeItem(key));
+        } catch {}
+      }
+
+      let finished = false;
+      function finish(user) {
+        if (finished) return;
+        finished = true;
+        clearTimers();
+        clearCache();
+        setStatus(user ? 'Signed in as ' + (user.displayName || user.name || 'Roblox user') + '. Opening WebBlox…' : 'Signed in. Opening WebBlox…');
+        location.replace(nextUrl());
+      }
+
+      async function authStatus() {
+        try {
+          const res = await fetch(AUTH_URL, { cache: 'no-store' });
+          if (res.ok) {
+            const user = await res.json().catch(() => null);
+            if (user && user.id) return { ok: true, user };
+          }
+          return { ok: false, status: res.status };
+        } catch {
+          return { ok: false, status: 0 };
+        }
+      }
+
+      async function clearSession() {
+        try { await fetch('/__logout__', { method: 'POST', cache: 'no-store' }); } catch {}
+      }
+
+      function looksBroken() {
+        try {
+          const doc = frame.contentDocument;
+          if (!doc || !doc.body) return false;
+          if (doc.querySelector('input[type="password"]')) return false;
+          const text = (doc.body.innerText || '').toLowerCase();
+          return /we'll be back soon|upstream connect error|service unavailable|bad gateway|temporarily unavailable|error 503|proxy error|error 502/.test(text);
+        } catch {
+          return false;
+        }
+      }
+
+      let loginAttempts = 0;
+      let loadTimer = null;
+      let retryTimer = null;
+      let pollTimer = null;
+      let waited = 0;
+      let checking = false;
+
+      function clearTimers() {
+        clearTimeout(loadTimer);
+        clearTimeout(retryTimer);
+        clearInterval(pollTimer);
+      }
+
+      function loadLogin() {
+        clearTimeout(retryTimer);
+        clearTimeout(loadTimer);
+        loading.hidden = false;
+        frame.hidden = true;
+        const url = LOGIN_URL + (loginAttempts ? '?webblox_reload=' + Date.now() : '');
+        frame.src = url;
+      }
+
+      function retryLater() {
+        if (loginAttempts >= MAX_RETRIES) {
+          setStatus("Roblox sign in isn't responding right now. Wait a moment, then click Reload sign in.", true);
+          return;
+        }
+        loginAttempts++;
+        let left = RETRY_DELAY_S;
+        setStatus(`Roblox sign in is not responding. Retrying in ${left}…`);
+        retryTimer = setTimeout(function tick() {
+          left--;
+          if (left > 0) {
+            setStatus(`Roblox sign in is not responding. Retrying in ${left}…`);
+            retryTimer = setTimeout(tick, 1000);
+            return;
+          }
+          setStatus('Reloading Roblox sign in…');
+          loadLogin();
+        }, 1000);
+      }
+
+      frame.addEventListener('load', () => {
+        if (!frame.src || frame.src === 'about:blank') return;
+        loading.hidden = true;
+        frame.hidden = false;
+        clearTimeout(loadTimer);
+        loadTimer = setTimeout(() => {
+          if (finished) return;
+          if (looksBroken()) {
+            retryLater();
+            return;
+          }
+          if (/retrying|reloading|not responding/i.test(statusEl.textContent)) setStatus(SIGN_IN_HINT);
+        }, 1200);
+      });
+
+      reload.addEventListener('click', () => {
+        loginAttempts = 0;
+        setStatus('Reloading Roblox sign in…');
+        loadLogin();
+      });
+
+      function startWatching() {
+        clearInterval(pollTimer);
+        pollTimer = setInterval(async () => {
+          if (finished) return clearInterval(pollTimer);
+          if (checking) return;
+          checking = true;
+          waited += 1500;
+          const result = await authStatus();
+          checking = false;
+          if (finished) return;
+          if (result.ok) return finish(result.user);
+          if (result.status === 403 && waited >= 6000) {
+            setStatus('Roblox is asking for extra verification. Finish it in the Roblox page above.', false);
+          }
+        }, 1500);
+      }
+
+      async function boot() {
+        const first = await authStatus();
+        if (first.ok) return finish(first.user);
+        await clearSession();
+        setStatus(SIGN_IN_HINT);
+        loadLogin();
+        startWatching();
+      }
+
+      boot();
+    })();
+  </script>
+</body>
+</html>

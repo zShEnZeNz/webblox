@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>WebBlox</title>
+  <script>
+    // GitHub Pages serves this page for paths that are not files. Roblox links use
+    // /games/start?placeId=...; send those to the site root so the engine can load.
+    (function () {
+      var match = location.pathname.match(/^(.*)\/games\/start\/?$/);
+      if (match) location.replace((match[1] || '') + '/' + location.search + location.hash);
+    })();
+  </script>
+</head>
+<body>
+  <p>Not found. <a href="./">Open WebBlox</a></p>
+</body>
+</html>

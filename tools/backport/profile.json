@@ -1,0 +1,335 @@
+{
+  "version": "version-d9ee426f8fd444d9",
+  "wasm": {
+    "functions": {
+      "PTHREAD_CREATE": 635,
+      "PTHREAD_SELF": 157556,
+      "OPERATOR_NEW": 160905,
+      "FILL_PARTICLES": 144940,
+      "CURVE_TABLE": 144843,
+      "CURVE_COPY": 144910,
+      "TILE_JOB": 147256,
+      "RENDER_OUTER": 146576,
+      "RENDER_PERFORM": 146489,
+      "LIGHTING": 148424,
+      "LIGHT_UPLOAD": 147094,
+      "RASTER_STATE": 8695,
+      "CULL_TREE": 146719,
+      "PACK_RECT": 147124,
+      "RECT_OF": 147133,
+      "CLEAR_PACKER": 147123,
+      "SCENE_PREPARE": 146757,
+      "BOUNDS_UPDATE": 145538,
+      "OCCLUSION": 145518,
+      "RENDER_CONFIG": 146746,
+      "TEXTURE_MARK": 148181,
+      "LOCKED_GATHER": 145718,
+      "LOCKED_MARK_B": 145895,
+      "LOCKED_MARK_C": 147098,
+      "CLUSTER_PREPARE": 145724,
+      "CLUSTER_DRAW": 145712,
+      "CLUSTER_NEW": 145691
+    },
+    "constants": {
+      "MAIN_EXIT_TEXT": "[LIFECYCLE] no startup place id; exiting\n"
+    }
+  },
+  "windows": "version-dad5a61e875c45b3",
+  "themeAddress": 16558368,
+  "systemTheme": {
+    "vtableSlots": [
+      152173,
+      152174,
+      152175,
+      152176
+    ],
+    "typeIndex": 2,
+    "valueOffset": 3600,
+    "vtableAddress": 9058688,
+    "patchedSha256": "6e8ee7c7209c9f4489b146b0fe6d0695d91e5d903702f41a1cc5ed56736cc7c6"
+  },
+  "gateConstants": {
+    "functions": [
+      19807,
+      19808
+    ],
+    "apiAllowlistFlag": 8258972,
+    "vulkanName": "vulkan_desktop",
+    "webPackName": "glsles3_web",
+    "computeCapability": 94
+  },
+  "lightingGates": null,
+  "wordmarkBoxes": [
+    {
+      "sheet": "img_set_1x_1.png",
+      "x": 0,
+      "y": 456,
+      "w": 188,
+      "h": 36,
+      "visibleY": 461,
+      "visible": 26
+    },
+    {
+      "sheet": "img_set_2x_3.png",
+      "x": 0,
+      "y": 403,
+      "w": 376,
+      "h": 70,
+      "visibleY": 412,
+      "visible": 52
+    },
+    {
+      "sheet": "img_set_3x_3.png",
+      "x": 0,
+      "y": 883,
+      "w": 564,
+      "h": 105,
+      "visibleY": 897,
+      "visible": 78
+    }
+  ],
+  "wordmarkInsets": [
+    {
+      "y": 0,
+      "h": 0
+    },
+    {
+      "y": 1,
+      "h": -2
+    },
+    {
+      "y": 1,
+      "h": -3
+    }
+  ],
+  "rectEdits": [
+    {
+      "offset": [
+        [
+          0,
+          456
+        ],
+        [
+          0,
+          461
+        ]
+      ],
+      "size": [
+        [
+          188,
+          36
+        ],
+        [
+          188,
+          26
+        ]
+      ]
+    },
+    {
+      "offset": [
+        [
+          0,
+          402
+        ],
+        [
+          0,
+          412
+        ]
+      ],
+      "size": [
+        [
+          376,
+          72
+        ],
+        [
+          376,
+          52
+        ]
+      ]
+    },
+    {
+      "offset": [
+        [
+          0,
+          882
+        ],
+        [
+          0,
+          897
+        ]
+      ],
+      "size": [
+        [
+          564,
+          108
+        ],
+        [
+          564,
+          78
+        ]
+      ]
+    }
+  ],
+  "aspect": [
+    [
+      188,
+      36
+    ],
+    [
+      188,
+      26
+    ]
+  ],
+  "bytecodeVersion": 14,
+  "bytecodeEdits": [
+    {
+      "title": "Always follow the device theme",
+      "from": "020000004d01030e0300000065006800fb0301009f0301020e030700fb0300004d03034904000000520402009f0302025201030065005e00",
+      "to": "020000004d01030e0300000065006800fb0301009f03010200000000fb0300004d03034904000000520402009f0302025201030065005e00"
+    },
+    {
+      "title": "Skip the default theme experiment",
+      "from": "fb0100004d010107000000004d0101de01000000fb0200004d020207000000004d0202ba020000000e020600520201000e020400f001020003000080a9020001",
+      "to": "6f010c0065003400000000004d0101de01000000fb0200004d020207000000004d0202ba020000000e020600520201000e020400f001020003000080a9020001"
+    }
+  ],
+  "scriptReplacements": {
+    "PlayerChoiceTranslationSettingInitializer": "GraphicsSettings"
+  },
+  "settingsAnchors": [
+    "GraphicsQualityFrame",
+    "GraphicsEnablerFrame",
+    "FramerateCapFrame",
+    "GraphicsQualitySlider",
+    "GraphicsQualityEnabler"
+  ],
+  "wording": [
+    [
+      "\"aria-label\",\"Loading Roblox\"",
+      "\"aria-label\",\"Loading WebBlox\"",
+      1
+    ],
+    [
+      "t?\"Joining experience\":\"Roblox\"",
+      "t?\"Joining experience\":\"\"",
+      1
+    ],
+    [
+      "`Downloading Roblox\\u2026",
+      "`Downloading WebBlox\\u2026",
+      2
+    ],
+    [
+      "\"aria-label\",\"Unable to join Roblox\"",
+      "\"aria-label\",\"Unable to join WebBlox\"",
+      1
+    ],
+    [
+      "\"Roblox is already running in another tab.",
+      "\"WebBlox is already running in another tab.",
+      1
+    ],
+    [
+      "async function nn(){let e=await en();return e===\"contended\"?{kind:\"contended\"}:e!==null?{kind:\"acquired\",lease:e,mechanism:\"navigator-locks\"}:tn()}",
+      "async function nn(){return{kind:\"unavailable\"}}",
+      1
+    ],
+    [
+      "\"Preparing Roblox\\u2026\"",
+      "\"Preparing WebBlox\\u2026\"",
+      1
+    ],
+    [
+      "\"Failed to load Roblox. Please reload the page.\"",
+      "\"Failed to load WebBlox. Please reload the page.\"",
+      1
+    ],
+    [
+      "window.close(),window.location.replace(\"about:blank\")",
+      "window.__webbloxExit()",
+      3
+    ],
+    [
+      "textContent=\"Close tab\"",
+      "textContent=\"Leave\"",
+      1
+    ],
+    [
+      "${r(t)} / ${r(n)} MB (${Math.round(t/n*100)}%)",
+      "${Math.round(t/n*100)}%",
+      1
+    ],
+    [
+      "t.src=r)}async reportPresentationFailure",
+      "t.src=window.__webbloxImageUrl?window.__webbloxImageUrl(r):r)}async reportPresentationFailure",
+      1
+    ],
+    [
+      "parseFloat(new URLSearchParams(window.location.search).get(\"renderScale\")||\"\")",
+      "parseFloat(new URLSearchParams(window.location.search).get(\"renderScale\")||window.__webbloxRenderScale||\"\")",
+      1
+    ]
+  ],
+  "webClient": [
+    [
+      "function Ga(){if(!f._mainLoopChan){var e=new MessageChannel;f._mainLoopChan=e;var r=1,t=0;e.port1.onmessage=async function(){var n=performance.now()-t;n<r&&await new Promise(function(a){setTimeout(a,r-n)}),t=performance.now();try{await f._main_loop_iteration()}catch(a){f.activeMicroProfileCaptureRequest&&(f.activeMicroProfileCaptureRequest.reject(a),f.activeMicroProfileCaptureRequest=void 0),console.error(\"main_loop_iteration threw\",a),f.reportEngineError?.(a),a instanceof WebAssembly.RuntimeError&&f.markEngineFaulted?.()}e.port2.postMessage(0)},e.port2.postMessage(0)}}",
+      "function Ga(){if(!f._mainLoopChan){var e=new MessageChannel;f._mainLoopChan=e;var b=!1,t=0,_wbf=typeof requestAnimationFrame==\"function\"&&typeof document!=\"undefined\";async function k(){if(b||window.__webbloxFrameHold&&window.__webbloxFrameHold(k))return;b=!0;var s=performance.now();sr.fresh&&sr.fresh();var g=window.__webgpuGL;g&&(g.inIteration=!0);try{await f._main_loop_iteration()}catch(a){f.activeMicroProfileCaptureRequest&&(f.activeMicroProfileCaptureRequest.reject(a),f.activeMicroProfileCaptureRequest=void 0),console.error(\"main_loop_iteration threw\",a),f.reportEngineError?.(a),a instanceof WebAssembly.RuntimeError&&f.markEngineFaulted?.()}g&&g.frameEnd();t=performance.now(),b=!1;window.__webbloxFrameLate&&window.__webbloxFrameLate(t-s,k)}function d(){requestAnimationFrame(d),k()}e.port1.onmessage=function(){(!_wbf||document.hidden||performance.now()-t>100)&&k(),setTimeout(function(){e.port2.postMessage(0)},16)},_wbf&&requestAnimationFrame(d),e.port2.postMessage(0)}}",
+      1
+    ],
+    [
+      "sr=()=>performance.timeOrigin+performance.now()",
+      "sr=typeof document==\"undefined\"?()=>performance.timeOrigin+performance.now():((e,n=0,c=0,f=()=>(n++&15)==0?c=e+performance.now():c)=>(f.fresh=()=>{n=0},f))(performance.timeOrigin)",
+      1
+    ],
+    [
+      "function Ct(){Hp(),Ge.__instrumented||(Ge.__instrumented=!0,V.instrumentWasmImports(Ge));var e=",
+      "function Ct(){Hp(),Ge.__instrumented||(Ge.__instrumented=!0,V.instrumentWasmImports(Ge));typeof window<\"u\"&&(window.__webbloxImportPatches||[]).forEach(p=>p(Ge,Re));typeof window>\"u\"&&globalThis.__wbThreadGl&&(importScripts(location.origin+\"/js/gl-ops.js\",location.origin+\"/js/gl-thread.js\"),globalThis.__wbInstallThreadGl(Ge,Re));var e=",
+      1
+    ],
+    [
+      "e.postMessage({cmd:1,handlers:t,wasmMemory:Re,wasmModule:ke})",
+      "e.postMessage({cmd:1,handlers:t,wasmMemory:Re,wasmModule:ke,wbGl:globalThis.__webbloxThreadGl})",
+      1
+    ],
+    [
+      "Re=t.wasmMemory,yt(),ke=t.wasmModule,St(),os(),ht()",
+      "Re=t.wasmMemory,yt(),ke=t.wasmModule,globalThis.__wbThreadGl=t.wbGl,St(),os(),ht()",
+      1
+    ],
+    [
+      "try{await hs(t.start_routine,t.arg)}",
+      "try{t.arg===2119827488?await globalThis.__wbHelperLoop(be,Re):await hs(t.start_routine,t.arg)}",
+      1
+    ],
+    [
+      "Jp(be),ke=c,be}function r(s)",
+      "Jp(be),ke=c,globalThis.__webbloxEngineExports=be,be}function r(s)",
+      1
+    ],
+    [
+      "console.log(\"[WebView JS] Setting iframe src to:\",s),h.src=s",
+      "console.log(\"[WebView JS] Setting iframe src to:\",s),h.src=window.__webbloxWebViewUrl?window.__webbloxWebViewUrl(s):s",
+      1
+    ]
+  ],
+  "requiredFlags": {
+    "FFlagEnableCoreContentBadge2": "False",
+    "FFlagDebugSkipPostTtiSignatureVerification": "True",
+    "DFFlagDebugSkipPostTtiSignatureVerification": "True",
+    "FFlagDebugSkipOtaPatchVerification": "True",
+    "DFFlagDebugSkipOtaPatchVerification": "True",
+    "DFIntNumConcurrentBatchWorkflowsPerAssetProviderInstance": "16",
+    "FFlagUIGpuGradient12": "False",
+    "FFlagNetworkPerfTestClientAnalysis5": "False",
+    "FIntTM2NotSupportedUserMask": "3186654",
+    "FIntTM2SupportedUserMask": "16",
+    "FIntMaxCloudAssetDimension": "4096",
+    "FFlagSmoothClusterUseTextureArrays": "True",
+    "FFlagRenderLightIndexTexture2D": "False",
+    "DFFlagRenderShadowMapInvertChartProcessingOrder": "True",
+    "FFlagRenderFixCullHandleTransfer": "True",
+    "FFlagShadowFValuesEnabled": "True",
+    "FFlagTerrainShadowSkirtMainCamera": "True",
+    "FIntGLESUboBufferPaddingBytes": "16384"
+  }
+}

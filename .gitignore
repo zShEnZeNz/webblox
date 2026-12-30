@@ -1,0 +1,13 @@
+.roblosecurity
+.claude/
+node_modules/
+.cache/
+game-cache/
+dist/
+public/engine/WebClient.wasm
+*.log
+.chrome-test/
+*.pcapng
+*.etl
+.freebuff/
+.DS_Store
